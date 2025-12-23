@@ -1,12 +1,17 @@
 #pragma once
 #include "queue/queue.hpp"
+#include <mutex>
+#include <queue>
 
 namespace dispatcher::queue {
 
 class UnboundedQueue : public IQueue {
-    // здесь ваш код
+    std::queue<std::function<void()>> queue_;
+    mutable std::mutex mtx_;
+    bool closed_{false};
+
 public:
-    explicit UnboundedQueue(int capacity);
+    UnboundedQueue() = default;
 
     void push(std::function<void()> task) override;
 
